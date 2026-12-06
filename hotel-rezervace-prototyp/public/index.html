@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezervační systém hotelu – prototyp</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Hotel Panorama <small>rezervační systém – prototyp podle TO-BE modelu</small></h1>
+    <div class="mode" id="mode">
+      <span>Zobrazit jako:</span>
+      <button data-role="HOST">Host (web hotelu)</button>
+      <button data-role="HOTEL">Hotel (recepce a oddělení)</button>
+    </div>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+<main>
+  <section id="nova" class="tab">
+    <h2 id="nova-nadpis">Nová rezervace</h2>
+    <p class="hint" id="nova-hint"></p>
+    <div class="cols">
+      <form id="form-nova" autocomplete="off" novalidate></form>
+      <div id="vysledek-nova"></div>
+    </div>
+  </section>
+  <section id="zmena" class="tab">
+    <h2>Změna nebo zrušení rezervace</h2>
+    <p class="hint">Zadejte číslo rezervace z potvrzovacího e-mailu a e-mail, který jste uvedli při rezervaci.</p>
+    <div class="cols">
+      <div>
+        <form id="form-lookup" autocomplete="off">
+          <label>Číslo rezervace<input name="cislo" placeholder="R-2026-0001"></label>
+          <label>E-mail<input name="email" type="email"></label>
+          <button class="primary">Najít rezervaci</button>
+          <div class="err" id="err-lookup"></div>
+        </form>
+        <form id="form-zmena" hidden novalidate></form>
+      </div>
+      <div id="vysledek-zmena"></div>
+    </div>
+  </section>
+  <section id="kontakt" class="tab"><h2>Kontakty hotelu</h2><div id="kontakt-obsah"></div></section>
+  <section id="fronta" class="tab">
+    <h2>Fronta výjimek rezervačního oddělení</h2>
+    <label class="inline"><input type="checkbox" id="vyrizene"> zobrazit i vyřízené</label>
+    <div id="seznam-fronta"></div>
+  </section>
+  <section id="rezervace" class="tab">
+    <h2>Rezervace</h2>
+    <input id="hledat" placeholder="Hledat podle čísla, jména, e-mailu…">
+    <div id="seznam-rez"></div>
+    <div id="detail-rez"></div>
+  </section>
+  <section id="emaily" class="tab"><h2>Odeslané e-maily (simulace)</h2><div id="seznam-emaily"></div></section>
+  <section id="pokoje" class="tab"><h2>Obsazení pokojů</h2><div id="seznam-pokoje"></div></section>
+  <section id="sprava" class="tab">
+    <h2>Pravidla a demo</h2>
+    <div class="cols">
+      <form id="form-cfg"></form>
+      <div>
+        <h3>Demo nástroje</h3>
+        <p class="hint">Server čas: <b id="cas"></b></p>
+        <p class="hint">Posun času simuluje uplynutí blokace pokojů (výchozí 15 min) a eskalaci výjimky (30 min).</p>
+        <button data-adv="5">+ 5 min</button> <button data-adv="16">+ 16 min</button> <button data-adv="31">+ 31 min</button>
+        <p><button id="reset" class="danger">Smazat všechna data (reset)</button></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #222; background: #f5f5f5; font-size: 15px; }
+header { background: #fff; border-bottom: 1px solid #ccc; padding: 10px 20px 0; }
+h1 { margin: 0 0 8px; font-size: 20px; } h1 small { font-weight: normal; color: #666; font-size: 13px; }
+h2 { margin-top: 0; } h3 { margin: 14px 0 6px; }
+nav button { border: 1px solid #ccc; border-bottom: none; background: #eee; padding: 8px 12px; cursor: pointer; font-size: 14px; border-radius: 4px 4px 0 0; }
+nav button.active { background: #f5f5f5; font-weight: bold; }
+main { padding: 16px 20px 40px; max-width: 1200px; }
+.tab { display: none; } .tab.active { display: block; }
+.cols { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+.cols > * { flex: 1 1 380px; }
+form { background: #fff; border: 1px solid #ccc; padding: 14px; max-width: 520px; }
+label { display: block; margin-bottom: 8px; font-size: 13px; color: #444; }
+label.inline { display: inline-block; margin-bottom: 10px; }
+input, select, textarea { display: block; width: 100%; padding: 6px; margin-top: 3px; font-size: 14px; border: 1px solid #999; background: #fff; }
+input[type=checkbox] { display: inline; width: auto; }
+.row { display: flex; gap: 10px; } .row > label { flex: 1; }
+button { padding: 7px 14px; font-size: 14px; cursor: pointer; border: 1px solid #666; background: #fff; }
+button.primary { background: #222; color: #fff; }
+button.danger { border-color: #a00; color: #a00; }
+.err { color: #a00; font-size: 12px; min-height: 14px; }
+.hint { color: #666; font-size: 13px; }
+.card { background: #fff; border: 1px solid #ccc; padding: 12px; margin-bottom: 12px; }
+.card.esk { border-color: #a00; }
+table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13px; }
+th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: left; vertical-align: top; }
+th { background: #eee; }
+tr.click { cursor: pointer; } tr.click:hover { background: #f0f0f0; }
+.stav { display: inline-block; padding: 2px 8px; border: 1px solid #666; font-size: 12px; font-weight: bold; }
+.stav.POTVRZENA, .stav.ZMENENA { border-color: #2a7; color: #174; }
+.stav.NEDOSTUPNA, .stav.ZAMITNUTA, .stav.ZRUSENA { border-color: #a00; color: #a00; }
+.stav.CEKA_NA_POSOUZENI, .stav.BLOKOVANA { border-color: #c80; color: #850; }
+.kroky { list-style: none; padding: 0; margin: 6px 0; font-size: 13px; }
+.kroky li { padding: 2px 0; } .kroky b { display: inline-block; min-width: 42px; font-family: monospace; }
+.badge { background: #a00; color: #fff; border-radius: 9px; padding: 0 6px; font-size: 12px; }
+pre { white-space: pre-wrap; font-family: inherit; margin: 4px 0; background: #fafafa; border: 1px solid #ddd; padding: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.room { background: #fff; border: 1px solid #ccc; padding: 6px; font-size: 12px; }
+.room.obs { border-color: #c80; background: #fff8e8; }
+.top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.mode { font-size: 13px; } .mode span { color: #666; margin-right: 4px; }
+.mode button { border-radius: 0; margin-left: -1px; }
+.mode button.active { background: #222; color: #fff; }
+body.hotel header { border-bottom: 3px solid #222; }
+fieldset { border: 1px solid #bbb; margin: 0 0 12px; padding: 8px 12px 4px; }
+legend { font-size: 13px; font-weight: bold; padding: 0 6px; }
+form.wide { max-width: 760px; }
+.checks { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.checks label { display: flex; align-items: center; gap: 6px; margin: 0; }
+.checks input { width: auto; margin: 0; }
+textarea { resize: vertical; min-height: 56px; font-family: inherit; }
+.kontakt p { margin: 4px 0; }

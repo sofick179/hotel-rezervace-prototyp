@@ -1,0 +1,39 @@
+Vytvoř webovou aplikaci s využitím node.js (bez externích závislostí) dle následujících požadavků.
+
+KONTEXT
+Rezervační systém hotelu. Proces TO-BE: host zadá žádost online nebo přes recepci do jednoho formuláře; systém založí jeden
+rezervační záznam, provede triáž (standardní / skupinová), jednou ověří dostupnost a zablokuje pokoje; standardní žádost potvrdí
+automaticky; u skupiny souběžně přidělí sousedící pokoje a spočítá slevu; rezervační oddělení řeší jen výjimky; změna a zrušení se
+vyřídí podle pravidel nebo jako výjimka.
+
+ROLE: Host, Recepční, Pracovník rezervačního oddělení, Administrátor.
+
+FUNKČNÍ POŽADAVKY (priorita Must, pokud není uvedeno jinak)
+FR-01 Online formulář: příjezd, odjezd, počet osob, počet pokojů, kategorie, jméno, příjmení, e-mail, telefon.
+FR-02 Recepční zadává do téhož formuláře se stejnými poli.
+FR-03 Validace povinných polí a formátu před odesláním (odjezd po příjezdu, e-mail, telefon, počet pokojů >= 1); neúplnou žádost nelze odeslat.
+FR-04 Vznikne právě jeden rezervační záznam s unikátním číslem a stavem NOVA; další kroky nevyžadují opakované zadání údajů.
+FR-05 Triáž: počet pokojů < hranice_skupiny (výchozí 5) -> STANDARD, jinak SKUPINA.
+FR-06 Dostupnost se ověřuje jednou, po triáži, pro termín, kategorii a počet pokojů.
+FR-07 Při dostupnosti pokoje zablokovat na blokace_min (výchozí 15 min); po vypršení se uvolní.
+FR-08 Při nedostupnosti odeslat hostovi e-mail s alternativami; stav NEDOSTUPNA.
+FR-09 Standardní žádost s dostupnými pokoji se potvrdí automaticky (POTVRZENA).
+FR-10 Skupina: souběžně přidělit sousedící pokoje z blokace a vypočítat slevu (5-9 pokojů 5 %, 10-19 pokojů 8 %, 20+ 10 %).
+FR-11 Ruční posouzení: pokojů > 10, nebo nenalezen sousedící blok, nebo požadovaná sleva vyšší. Jinak automaticky potvrdit.
+FR-12 Výjimka do fronty oddělení s důvodem; stav CEKA_NA_POSOUZENI.
+FR-13 Oddělení vidí frontu (nejstarší první), upraví slevu a schválí; proces pokračuje potvrzením.
+FR-14 (Should) Oddělení může skupinu zamítnout s důvodem; pokoje se uvolní, host je informován.
+FR-15 Po potvrzení e-mail hostovi (číslo rezervace, termín, pokoje, sleva).
+FR-16 Host požádá o změnu nebo zrušení (číslo rezervace + e-mail).
+FR-17 Automaticky se vyřídí zrušení nebo snížení počtu pokojů nejpozději 2 dny před příjezdem u negrupové rezervace; vše ostatní je výjimka.
+FR-18 Automaticky vyřízená změna se provede, pokoje se uvolní, host dostane potvrzení.
+FR-19 Výjimku ke změně posoudí oddělení (schválit / zamítnout s důvodem); host dostane potvrzení nebo informaci o nemožnosti.
+FR-20 (Should) Administrátor mění pravidla bez zásahu do kódu.
+FR-21 (Should) Audit změn stavů; časy vytvoření a potvrzení.
+NFR: konzistence (žádný pokoj dvakrát na překrývající se období), 3 pokusy při chybě e-mailu, česky.
+
+STAVY REZERVACE: NOVA, BLOKOVANA, CEKA_NA_POSOUZENI, POTVRZENA, NEDOSTUPNA, ZAMITNUTA, ZMENENA, ZRUSENA.
+ENTITY: Host, Rezervace, KategoriePokoje, Pokoj, Blokace, ZadostOZmenu, Vyjimka, Zprava, AuditZaznam, Pravidlo.
+
+POŽADAVEK NA PROVEDENÍ: jednoduché webové rozhraní se záložkami (formulář, změna/zrušení, fronta oddělení, seznam rezervací, e-maily),
+data v paměti, REST API, automatické testy, README s návodem ke spuštění.
